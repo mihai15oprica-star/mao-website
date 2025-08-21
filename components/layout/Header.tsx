@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, Briefcase, Mail, User, Settings, HelpCircle } from 'lucide-react'
+import { Home, Briefcase, Mail } from 'lucide-react'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
 import { ExpandableTabs } from '../ui/expandable-tabs'
@@ -17,11 +17,7 @@ const navigationLinks = [
 const expandableTabs = [
   { title: "Home", icon: Home },
   { title: "Servicii", icon: Briefcase },
-  { type: "separator" as const },
   { title: "Contact", icon: Mail },
-  { title: "Profil", icon: User },
-  { title: "Setări", icon: Settings },
-  { title: "Ajutor", icon: HelpCircle },
 ]
 
 export default function Header() {
