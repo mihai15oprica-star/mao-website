@@ -3,13 +3,25 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Home, Briefcase, Mail, User, Settings, HelpCircle } from 'lucide-react'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
+import { ExpandableTabs } from '../ui/expandable-tabs'
 
 const navigationLinks = [
   { name: 'Home', href: '/' },
   { name: 'Servicii', href: '/servicii' },
   { name: 'Contact', href: '/contact' }
+]
+
+const expandableTabs = [
+  { title: "Home", icon: Home },
+  { title: "Servicii", icon: Briefcase },
+  { type: "separator" as const },
+  { title: "Contact", icon: Mail },
+  { title: "Profil", icon: User },
+  { title: "Setări", icon: Settings },
+  { title: "Ajutor", icon: HelpCircle },
 ]
 
 export default function Header() {
@@ -40,15 +52,19 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            {navigationLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="font-inter font-500 text-white/80 hover:text-white transition-colors duration-300"
-              >
-                {link.name}
-              </Link>
-            ))}
+            <ExpandableTabs 
+              tabs={expandableTabs}
+              className="bg-background/20 border-white/20 text-white"
+              activeColor="text-accent-from"
+              onChange={(index) => {
+                if (index !== null) {
+                  const tab = expandableTabs[index];
+                  if (tab.title === "Home") window.location.href = "/";
+                  if (tab.title === "Servicii") window.location.href = "/servicii";
+                  if (tab.title === "Contact") window.location.href = "/contact";
+                }
+              }}
+            />
             <Button href="/contact" variant="secondary" size="sm">
               Contactează-ne
             </Button>
@@ -116,6 +132,7 @@ export default function Header() {
     </header>
   )
 }
+
 
 
 
